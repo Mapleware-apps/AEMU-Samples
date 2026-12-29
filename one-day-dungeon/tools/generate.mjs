@@ -243,11 +243,17 @@ export function generate(day, attempt = 0) {
     return t.shuffle(out);
   };
   const spots = new Map();
+  const marks = [];
+  for (const [dx, dy] of [[1, 1], [7, 1], [1, 5], [7, 5]]) marks.push([keyRoom.x + dx, keyRoom.y + dy, 26]);
+  const combos = t.shuffle([25, 27, 28, 29, 30, 31, 56, 57].flatMap(tile => [[tile, 1], [tile, 2]]));
+  let combo = 0;
   for (const room of rooms) {
     if (room.role !== 'room') continue;
     const free = inner(room);
-    const blocks = t.int(0, Math.floor(room.w * room.h / 14));
+    const blocks = t.int(0, Math.floor(room.w * room.h / 20));
     for (let i = 0; i < blocks && free.length > 3; i++) { const [x, y] = free.pop(); grid[y][x] = 'o'; }
+    const [piece, pieces] = combos[combo++ % combos.length];
+    for (let i = 0; i < pieces && free.length > 4; i++) { const [x, y] = free.pop(); grid[y][x] = 'o'; marks.push([x, y, piece]); }
     if (random() < 0.5) {
       const bio = 'bcdf'.includes(sets[room.y][room.x]);
       for (let i = t.int(1, 3); i > 0 && free.length > 3; i--) { const [x, y] = free.pop(); grid[y][x] = bio && random() < 0.5 ? '~' : '^'; }
@@ -276,7 +282,7 @@ export function generate(day, attempt = 0) {
   const beside = t.shuffle([[-2, 0], [2, 0], [0, -2], [0, 2], [-2, -1], [2, 1]])[0];
   posts.push([keyAt[0] + beside[0], keyAt[1] + beside[1]]);
 
-  const near = (x, y) => FOUR.some(([dx, dy]) => '~^12%'.includes(grid[y + dy][x + dx]));
+  const near = (x, y) => FOUR.some(([dx, dy]) => '~^12%Gg'.includes(grid[y + dy][x + dx]));
   const total = far.flat().filter(v => v >= 0).length;
   const loose = t.int(5, 9);
   let fallen = 0, tries = 0;
@@ -298,7 +304,75 @@ export function generate(day, attempt = 0) {
     grid[y][x] = t.pick(kinds);
     placed++;
   }
-  for (let y = 1; y < ROWS - 1; y++) for (let x = 1; x < COLS - 1; x++) if (grid[y][x] === '.' && random() < 0.07) grid[y][x] = ',';
+  const pathFrom = (from, to, block) => {
+    const stop = '#oE' + block;
+    const prev = new Map([[from.join(','), null]]);
+    const queue = [from];
+    for (let i = 0; i < queue.length; i++) {
+      const [x, y] = queue[i];
+      if (x === to[0] && y === to[1]) {
+        const way = [];
+        for (let at = queue[i]; at; at = prev.get(at.join(','))) way.push(at);
+        return way.reverse();
+      }
+      for (const [dx, dy] of FOUR) {
+        const nx = x + dx, ny = y + dy, id = nx + ',' + ny;
+        if (!grid[ny] || grid[ny][nx] === undefined || prev.has(id) || stop.includes(grid[ny][nx])) continue;
+        prev.set(id, [x, y]);
+        queue.push([nx, ny]);
+      }
+    }
+    return null;
+  };
+  const open = (from, block) => walkFrom(grid, from, block).flat().filter(v => v >= 0).length;
+  const hallSet = new Set(halls.map(h => h.join(',')));
+  let opened = 0;
+  const walls = [];
+  for (let y = 2; y < ROWS - 2; y++) {
+    for (let x = 2; x < COLS - 2; x++) {
+      if (grid[y][x] !== '#') continue;
+      const plain = (ax, ay) => '.,'.includes(grid[ay][ax]) && far[ay][ax] >= 0;
+      if (plain(x - 1, y) && plain(x + 1, y) && grid[y - 1][x] === '#' && grid[y + 1][x] === '#' && Math.abs(far[y][x - 1] - far[y][x + 1]) >= 40) walls.push([x, y]);
+      else if (plain(x, y - 1) && plain(x, y + 1) && grid[y][x - 1] === '#' && grid[y][x + 1] === '#' && Math.abs(far[y - 1][x] - far[y + 1][x]) >= 40) walls.push([x, y]);
+    }
+  }
+  for (const [x, y] of t.shuffle(walls)) {
+    if (opened >= 2) break;
+    if (near(x, y)) continue;
+    grid[y][x] = 'g';
+    opened++;
+  }
+  let shut = 0;
+  for (let round = 0; round < 3; round++) {
+    const way = pathFrom(keyAt, startAt, '%G');
+    if (!way) break;
+    const picks = t.shuffle(way.slice(12, -12).filter(([x, y]) => hallSet.has(x + ',' + y) && grid[y][x] === '.' && !near(x, y)));
+    for (const [x, y] of picks.slice(0, 6)) {
+      grid[y][x] = 'G';
+      const detour = pathFrom(keyAt, startAt, '%G');
+      if (detour && detour.length <= out * 1.5 + 30 && open(keyAt, 'G') - fallen === open(keyAt, '%G')) { shut++; break; }
+      grid[y][x] = '.';
+    }
+  }
+  const back = (pathFrom(keyAt, startAt, '%G') || []).length - 1;
+  if (back < 1) return null;
+
+  const roomAt = (x, y) => rooms.some(room => x >= room.x && x < room.x + room.w && y >= room.y && y < room.y + room.h);
+  const glyphs = [];
+  const crossings = [];
+  for (let y = 1; y < ROWS - 1; y++) {
+    for (let x = 1; x < COLS - 1; x++) {
+      if (grid[y][x] !== '.' || roomAt(x, y) || near(x, y)) continue;
+      if (FOUR.filter(([dx, dy]) => !'#o'.includes(grid[y + dy][x + dx])).length >= 3) crossings.push([x, y]);
+    }
+  }
+  for (const [x, y] of t.shuffle(crossings)) {
+    if (glyphs.length >= 12) break;
+    if (glyphs.some(([gx, gy]) => Math.abs(gx - x) + Math.abs(gy - y) < 9)) continue;
+    glyphs.push([x, y, 58 + glyphs.length % 6]);
+  }
+  marks.push(...glyphs);
+  for (let y = 1; y < ROWS - 1; y++) for (let x = 1; x < COLS - 1; x++) if (grid[y][x] === '.' && random() < 0.07 && !glyphs.some(([gx, gy]) => gx === x && gy === y)) grid[y][x] = ',';
 
   const monsters = [];
   for (const [mx, my] of posts) {
@@ -327,11 +401,12 @@ export function generate(day, attempt = 0) {
   }
 
   const used = [...new Set(sets.flat())];
-  const seconds = Math.max(240, Math.min(480, Math.round((90 + out * 1.3) / 10) * 10));
+  const seconds = Math.max(270, Math.min(540, Math.round((90 + out * 1.3 + back * 0.5) / 10) * 10));
   return {
     v: 3, day, attempt, name: t.pick(PLACE_A) + ' ' + t.pick(PLACE_B), biomes: used.map(set => SET_NAMES[set]),
     cols: COLS, rows: ROWS, tiles: grid.map(row => row.join('')), sets: sets.map(row => row.join('')),
-    start: startAt, key: keyAt, exit: exitAt, rooms: rooms.length, path: out, light: t.between([3.4, 4.4]), time: seconds, hearts: 5,
+    start: startAt, key: keyAt, exit: exitAt, rooms: rooms.length, path: out, back, gates: { shut, opened }, marks, relic: { time: 15, light: 0.25 },
+    hunter: { name: t.pick(NAME_A) + ' ' + t.pick(['Warden', 'Keeper', 'Shade', 'Jailer']), pace: t.between([0.6, 0.72]), delay: t.int(5, 8) }, light: t.between([3.4, 4.4]), time: seconds, hearts: 5,
     relics: relics.length, traps: placed, falling: fallen, monsters, music: music(random, t, used)
   };
 }
@@ -357,5 +432,5 @@ if (invoked) {
     fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
     fs.writeFileSync(out, text);
   }
-  console.log(`${day}: "${level.name}", ${level.cols}x${level.rows} tiles, biomes ${level.biomes.join(', ')}, ${level.rooms} rooms, key ${level.path} steps in, ${level.traps} hall traps, ${level.falling} falling floors, ${level.monsters.length} monsters, ${level.relics} relics, ${level.time} seconds, ${text.length} bytes${out ? ', written to ' + out : ''}`);
+  console.log(`${day}: "${level.name}", ${level.cols}x${level.rows} tiles, biomes ${level.biomes.join(', ')}, ${level.rooms} rooms, key ${level.path} steps in, ${level.back} back, gates ${level.gates.shut} shut ${level.gates.opened} opened, ${level.marks.length} landmarks, ${level.traps} hall traps, ${level.falling} falling floors, ${level.monsters.length} monsters, ${level.relics} relics, ${level.time} seconds, ${text.length} bytes${out ? ', written to ' + out : ''}`);
 }

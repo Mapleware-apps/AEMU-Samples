@@ -6,7 +6,7 @@ var SLOTS = ['tail', 'wings', 'legs', 'body', 'head', 'addon'];
 var DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 var NAMES = ['up', 'down', 'left', 'right'];
 var WARN = { light: '#FFD84A', medium: '#FF8A2A', heavy: '#FF3B30' };
-var DEFAULT = {"v":3,"day":"built-in","attempt":0,"name":"The Frozen Maze","biomes":["Lava","Moss","Forest"],"cols":63,"rows":47,"tiles":["#######################################E#######################","#.....#.....#...,.#.,..,#...#...#$..#.....#.#.,........%#.,,..#","#####.#.#.#.###.#.#.....#.#.#^#.###.#.....#.#.#########.#.#.#.#","#...#,#.#.#...,.#.......#.#...#...#.#..S..#.#.#.......#...#.#.#","#.###.#.#.#######.#.o.$.#.#######.#.#.....#.#.#.#.###.#####.#.#","#.....#.#.#....^..#.....#.#.....#.#.#.....#,..#.#.#.......#.#.#","#2#####.#.###############.#.....#.#.#.#####.#####.#...o...#.#.#","#.#.....#.,.,.........#...#..........,..#...#,,.#.........#.#.#","#1#####.###.#######.#.###,#.....#######^###.#.#.#.#...^...#.#.#","#...#.....#..,....#.#.#...#...^.#.....#...#...#.,1#.$o....#.#.#","###.#.,..,###.#####.#.#.#.#.^.o...#######.#########.......#.###","#...#..o..#...#...#.#...#,#.....#.....~.#.#.......#,....,.#...#","#.###....,#.###,#.#.#############.#####.#.#.#####.###.#######.#","#,#.#.....#...#.#...#.~.........#.#.#...#...#...#.#......,#...#","#,#.#########.#.#####.#########.#.#.#.#,#####.#.#.#.#####.#.#.#","#.#.........#.#.......#....,,.#.#...#.#.....#.#.#.#.#...#...#.#","#.#.#######.#######.###.......#.###.#.#.^.,.###.#.#.###.#####.#","#,#.#......,#.....#^..#,......#.#...#.#..o..#...#..^#...,.,.#.#","#.#.#.#######,..,.###.....o.o.#.#####.#.....#.#.#####.#####.#.#","#.#.#....,..#.....#.#.#.......#.#%....#.....#.#.......#.#...#.#","#.#.#######.#.......#,#.#######.#.###%##.##.#.#########.#.###.#","#.#.,..,..#.#.....#...#.#....,#.#.#.#.,...#......,#.,.......#.#","#.#.#####.#.#.~...#.###,#,###.#.#.#,#####.#######,###########.#","#.#.#.....#.#.........#.....#.#.#.#...............#.........#.#","#.###.#####.#########.#######.#.#.#####.#########.#.o,......#.#","#.....#.............#...%....,#.#...#...........#.#......,.,#.#","########.##########.#######.###,#.#.#......,....#........o..#.#","#...2.#..,..,.,.#.#,....#...#...#.#..,..........#.#...........#","#.###.#.o.....o.#.#####.#####.###.#,#..,.......,#############.#","#.#.#.#........,#,....#.......#..,#.#...........#.....%...#..,#","#.#.#.#....K....#.#,###############.#############.#######.#.###","#.#.#.#.........#.#.#.....#,.,....#...#.....#...#,#.....#.#.#.#","#.#.#.#.o.....o.#.#.#.~...#.#.###.#.#.#.#####,#.#^#.###,#.#.#.#","#...#.#..,....,,#.#.#..~~,#.#.#...#.#.#....,#.#.#.#..,#.#.#.#.#","###,#.###########.#.#.,.,.#.#.#.###.#.#####.#.#.#.#####.#,#.#.#","#.#.#...#$........#.#.....#.#.#.....#.......#.#.#.#.....#...#.#","#.#.#.#.###.#######.#......,#.###############.#.#.#.#########.#","#...#.#.....#,......#.....#.#...,.............#.#.#.#,....#...#","#.###.#######.#########.###.############.######.#.#.#...,.#.#.#","#...#.....,.#.#...#...........,.#.....#...,.......#.......#.#.#","#.#########.#.#.#.#.###########.###.#.#...,o..#.###.#.....#1#.#","#,#.......#.#,..#.#.#,.....,#$#..%..#.#...^,..#...#%#......,#.#","#.#,......#.#####.#.#.......#.#######.#..,..,.###.#.#######.#.#","#.#..,.$..#.#...,.#.#.......#.....,.#.........#,#.#.....#...#.#","#.#...oo,.#.#######.#...oo....###.###.#.......#.#.#.###.#####.#","#.#.........,..............,#...#.....#.......#.2.,.#.........#","###############################################################"],"sets":["ddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","dddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","ddddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","ddddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","dddddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","ddddddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","dddddddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","ddddddddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","dddddddddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","ddddddddddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","dddddddddddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","ddddddddddddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","dddddddddddddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","ddddddddddddddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","dddddddddddddddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbe","ddddddddddddddddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbeee","dddddddddddddddddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbeeeee","ddddddddddddddddddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbbbbeeeeeeee","dddddddddddddddddddddddddddbbbbbbbbbbbbbbbbbbbbbbbbbbeeeeeeeeee","ddddddddddddddddddddddddddddbbbbbbbbbbbbbbbbbbbbbbbeeeeeeeeeeee","dddddddddddddddddddddddddddddbbbbbbbbbbbbbbbbbbbeeeeeeeeeeeeeee","ddddddddddddddddddddddddddddddbbbbbbbbbbbbbbbbeeeeeeeeeeeeeeeee","dddddddddddddddddddddddddddddddbbbbbbbbbbbbeeeeeeeeeeeeeeeeeeee","ddddddddddddddddddddddddddddddddbbbbbbbbbeeeeeeeeeeeeeeeeeeeeee","dddddddddddddddddddddddddddddddddbbbbbbeeeeeeeeeeeeeeeeeeeeeeee","ddddddddddddddddddddddddddddddddddbbeeeeeeeeeeeeeeeeeeeeeeeeeee","ddddddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeee","ddddddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeee","ddddddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeee","ddddddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeee","ddddddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeee","ddddddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeee","dddddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","dddddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","dddddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","dddddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","dddddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","ddddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","ddddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","ddddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","ddddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","ddddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","dddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","dddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","dddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","dddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee","dddddddddddddddddddddddddddddddeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"],"start":[39,3],"key":[11,30],"exit":[39,0],"rooms":16,"path":133,"light":4.02,"time":260,"hearts":5,"relics":6,"traps":14,"falling":7,"monsters":[{"id":0,"name":"Grimlurker","x":55,"y":6,"parts":{"head":4,"addon":3,"body":2,"legs":3,"wings":-1,"tail":2},"tint":{"body":"#76C133","head":"#A9D58B","legs":"#679A2D","tail":"#82C733","wings":"#DCDF77","addon":"#D3C569"},"hp":2,"scale":0.86,"speed":53,"sight":110,"moves":{"light":{"kind":"melee","name":"peck","damage":1,"effect":"spore","color":"#D3C569","sound":"light2","reach":38.32,"windup":0.26,"cooldown":0.89},"medium":{"kind":"dash","name":"roll","damage":1,"effect":"spore","color":"#D3C569","sound":"medium1","windup":0.58,"cooldown":2.75,"speed":316.92,"time":0.45},"heavy":{"kind":"slam","name":"crush","damage":1,"effect":"spore","color":"#D3C569","sound":"heavy1","windup":0.93,"cooldown":3.32,"radius":73.29}}},{"id":1,"name":"Glintgnasher","x":4,"y":42,"parts":{"head":4,"addon":0,"body":3,"legs":2,"wings":2,"tail":2},"tint":{"body":"#C8657C","head":"#E08AA7","legs":"#AC3E67","tail":"#8D3A56","wings":"#6DD5BC","addon":"#F07AE4"},"hp":2,"scale":0.93,"speed":47,"sight":103,"moves":{"light":{"kind":"dash","name":"skitter","damage":1,"effect":"smoke","color":"#F07AE4","sound":"light2","windup":0.32,"cooldown":1.12,"speed":292.74,"time":0.31},"medium":{"kind":"dash","name":"charge","damage":1,"effect":"ember","color":"#F07AE4","sound":"medium3","windup":0.54,"cooldown":2.77,"speed":324.75,"time":0.53},"heavy":{"kind":"nova","name":"bloom","damage":1,"effect":"ember","color":"#F07AE4","sound":"heavy2","windup":1.15,"cooldown":3.78,"speed":137.51,"count":8}}},{"id":2,"name":"Rimewing","x":11,"y":28,"parts":{"head":2,"addon":-1,"body":0,"legs":1,"wings":-1,"tail":0},"tint":{"body":"#C8976A","head":"#D7B388","legs":"#B48231","tail":"#9E6F2E","wings":"#E75A5C","addon":"#D9EA75"},"hp":2,"scale":0.86,"speed":56,"sight":114,"moves":{"light":{"kind":"melee","name":"jab","damage":1,"effect":"smoke","color":"#D9EA75","sound":"light2","reach":43.08,"windup":0.24,"cooldown":0.86},"medium":{"kind":"dash","name":"roll","damage":1,"effect":"smoke","color":"#D9EA75","sound":"medium3","windup":0.59,"cooldown":2.71,"speed":369.93,"time":0.46},"heavy":{"kind":"slam","name":"stomp","damage":1,"effect":"smoke","color":"#D9EA75","sound":"heavy2","windup":0.91,"cooldown":3.82,"radius":68.31}}}]};
+var DEFAULT = {"v":3,"day":"built-in","attempt":0,"name":"The Tangled Burrows","biomes":["Crystal","Moss","Ice"],"cols":63,"rows":47,"tiles":["###################################E###########################","#####$#####.###.....#..1..^.......,...#.......###,....###.....#","#####.#####.###.###.#.#########.#.....#.#####.###.,...###..o..#","#####.,.,.#~###...#.#.#####.,.#.#..S..#.#####.2.#...o.###..^..#","#########.#.#####.#.#.#######.#.#..,..#.#######.....^.###.o~.,#","#........,#,....,.#...........#.#.....#.....#...#.^o..#.#.....#","#.#############.######.######.#.#######.###.#,###..o.,#.####,##","#.###..~#,..,.#.#..,...,###...#.#...###.^.#.#.........#......##","#.###.#.#..o..#.,..o.o..###.###.#.#.#####.#.###########.###.###","#,...,#.#.o...#.#.......#...#...#.#2......#.....,...#,...##...#","#######.#,....#.#.......#.###.###.####.####.#######.#.##.####.#","###...#.#.......#.....,.#.###,#...#...........#.....#.#..,..#.#","###.#.#.##.########.#####2###.#.###..,........#.###.#.#..o..#.#","#...#.#.#.,.#.......###...G.#.#.###.......o...#.###.#1#..$..#.#","#.#####.#.#.#.#####.###.###.#.#.###,..o...,...#.###.#.#.o.....#","#.#####...#..,#.......#.....#..%###......o....#.###.#.#...,.#.#","#.#############.#####.#.....#######.,..,......#.#####.###.###.#","#.......#.......,...#.#.o$..#.....#.,.........#.......#.....#.#","#.#####.#.,......o..#.#.......###.#####################.###.#.#","#...,,#.#.....,,.o..#.#.....#.###.,.....1..,..###,......###.#.#","#..~o,#.#..........,#.#######.###############.###^#.#g#####,#.#","#...,.#.#,......,.......%.#..G#.....#.....###.###,#.#.....#.#.#","#.....#.#################.#.###.......###.###.###.#.#.....#.#.#","#.....#........,....^...#.#.,.#..o..#.###.###.#...#.#.,oo.#,..#","#######.###############.#.###,g,o...#.###.###.#.#####...~,#####","#####$#.###.,.,...,...#...#...#..o..#...#.#,..#,#####.$...#...#","#####.#.###...^.......#####.###...,.###.#.#.###,#####.....,.#.#","#..,#.#.###......o.........,###.......#,#.#,#.......#.....#.#.#","#,#.#.#.###..oo..,o...#.#.#######.###.#.#.#.#.#####.#######.#.#","#.#...#...#......~...,#.#.###.....#.....#...#.#####.#.%...#.#.#","#.##.####.#..^........#.#%###.###.#.#########.#####.#.###.#.#.#","#.#.....#.........,.,.#.#...#.###.#...~...#....,..#...###...#.#","#.#.oo..#.########.####.###.#.###.#######.#.,o....#.#########.#","#.#.....#.#####......,..###.#.###.....,...#.....,.#.###..,,.#.#","#.#.o...#.#####.###.###.###.######.####.###,....o.#.###.oo..#.#","#.#.....#.#.......#.#.......#.........#.###...o...#...#.......#","#.#######.#.,......,#.....#.#.o....,o.#.#..,....,.#####.,,,.#.#","#.,.#####.#.......###.....#.#......,..#,#.#.......#####.....#.#","#.#######.#.oo....###.o.o...#....K....#.#,#######.#####.##.##.#","#.........#.......###.....#.#.........#.#.....#......,........#","#.#########.###############.#.o.....o.#.###.#.#,###.####.####.#","#.#....,.......,..~.....#...#.........#.....#.#...#.#.......#.#","#.#.#######.###########.#.###################.#####~#....^..###","#%#.~.#####.###.#..,..#.#.#$#####,....#...###.#####.#....^..###","#.#########.###.#.###,#.#.#.#####.###.#.#.###.#####.#.oo~...###","#...........###...###.....#.......###..,#,.....,....#.......###","###############################################################"],"sets":["fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","bffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","bbbbfffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","bbbbbbbffffffffffffffffffffffffffffffffffffffffffffffffffffffff","bbbbbbbbbffffffffffffffffffffffffffffffffffffffffffffffffffffff","bbbbbbbbbbbbfffffffffffffffffffffffffffffffffffffffffffffffffff","bbbbbbbbbbbbbbfffffffffffffffffffffffffffffffffffffffffffffffff","bbbbbbbbbbbbbbbbbffffffffffffffffffffffffffffffffffffffffffffff","bbbbbbbbbbbbbbbbbbbbfffffffffffffffffffffffffffffffffffffffffff","bbbbbbbbbbbbbbbbbbbbbbfffffffffffffffffffffffffffffffffffffffff","bbbbbbbbbbbbbbbbbbbbbbbbbffffffffffffffffffffffffffffffffffffff","bbbbbbbbbbbbbbbbbbbbbbbbbbbffffffffffffffffffffffffffffffffffff","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbfffffffffffffffffffffffffffffffff","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbfffffffffffffffffffffffffffffff","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbffffffffffffffffffffffffffff","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccffffffffffffffffffff","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccff","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbccccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbccccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbccccccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbbbbccccccccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbbbbccccccccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbbccccccccccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbbccccccccccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbccccccccccccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbbccccccccccccccccccccccccccccccccccccccc","bbbbbbbbbbbbbbbbbbbbbbbcccccccccccccccccccccccccccccccccccccccc"],"start":[35,3],"key":[33,38],"exit":[35,0],"rooms":20,"path":117,"back":121,"gates":{"shut":2,"opened":2},"marks":[[30,36,26],[36,36,26],[30,40,26],[36,40,26],[41,15,31],[38,14,31],[21,8,57],[17,19,56],[32,24,27],[33,23,27],[4,34,56],[4,32,56],[48,34,25],[45,32,25],[57,34,30],[56,34,30],[57,12,28],[55,44,31],[51,6,57],[51,5,57],[22,38,29],[18,28,29],[14,28,29],[56,23,30],[11,8,28],[10,9,28],[4,20,25],[13,38,27],[58,4,31],[59,2,31],[24,17,57],[47,27,58],[49,39,59],[58,39,60],[11,41,61],[19,15,62],[22,5,63],[25,27,58],[9,31,59],[37,22,60],[7,23,61],[23,45,62],[29,18,63]],"relic":{"time":15,"light":0.25},"hunter":{"name":"Frost Jailer","pace":0.71,"delay":5},"light":3.41,"time":300,"hearts":5,"relics":6,"traps":16,"falling":5,"monsters":[{"id":0,"name":"Cinderback","x":55,"y":26,"parts":{"head":0,"addon":0,"body":0,"legs":3,"wings":0,"tail":-1},"tint":{"body":"#5ABEE2","head":"#5AC7DD","legs":"#2D7D9A","tail":"#3387A3","wings":"#52C7AB","addon":"#868DEE"},"hp":2,"scale":0.83,"speed":57,"sight":119,"moves":{"light":{"kind":"dash","name":"skitter","damage":1,"effect":"spark","color":"#868DEE","sound":"light2","windup":0.25,"cooldown":1.33,"speed":258.23,"time":0.25},"medium":{"kind":"shot","name":"spore","damage":1,"effect":"frost","color":"#868DEE","sound":"medium2","windup":0.48,"cooldown":1.85,"speed":194.42,"range":199.1},"heavy":{"kind":"nova","name":"storm","damage":1,"effect":"spark","color":"#868DEE","sound":"heavy2","windup":0.92,"cooldown":4.14,"speed":143.82,"count":6}}},{"id":1,"name":"Mireclaw","x":25,"y":16,"parts":{"head":1,"addon":3,"body":2,"legs":2,"wings":-1,"tail":0},"tint":{"body":"#813EBB","head":"#AF74DC","legs":"#7E40B5","tail":"#6B3091","wings":"#A4E56C","addon":"#F18EDD"},"hp":3,"scale":1.3,"speed":60,"sight":119,"moves":{"light":{"kind":"melee","name":"peck","damage":1,"effect":"glint","color":"#F18EDD","sound":"light2","reach":34.84,"windup":0.28,"cooldown":0.77},"medium":{"kind":"dash","name":"charge","damage":1,"effect":"spark","color":"#F18EDD","sound":"medium2","windup":0.68,"cooldown":2.79,"speed":313.21,"time":0.45},"heavy":{"kind":"nova","name":"bloom","damage":1,"effect":"glint","color":"#F18EDD","sound":"heavy2","windup":1.08,"cooldown":3.78,"speed":123.66,"count":7}}},{"id":2,"name":"Mosseye","x":31,"y":38,"parts":{"head":2,"addon":1,"body":2,"legs":2,"wings":-1,"tail":-1},"tint":{"body":"#5BB6D7","head":"#6AADC8","legs":"#348CAD","tail":"#317190","wings":"#5272DA","addon":"#EB7E56"},"hp":2,"scale":0.97,"speed":55,"sight":99,"moves":{"light":{"kind":"dash","name":"lunge","damage":1,"effect":"frost","color":"#EB7E56","sound":"light1","windup":0.26,"cooldown":1.47,"speed":285.25,"time":0.26},"medium":{"kind":"shot","name":"shard","damage":1,"effect":"spark","color":"#EB7E56","sound":"medium2","windup":0.49,"cooldown":2.19,"speed":207.3,"range":173.97},"heavy":{"kind":"nova","name":"burst","damage":1,"effect":"spark","color":"#EB7E56","sound":"heavy1","windup":1,"cooldown":3.92,"speed":131.78,"count":7}}}]};
 
 function sound(ctx, name) {
   try { ctx.client.playSound('onedaydungeon:' + name); } catch (e) { }
@@ -26,6 +26,8 @@ function setIndex(L, x, y) {
 function solid(L, x, y) {
   var ch = cell(L, x, y);
   if (G && G.pits && G.pits[x + y * L.cols]) return true;
+  if (ch === 'G') return !!(G && G.key);
+  if (ch === 'g') return !(G && G.key);
   return ch === '#' || ch === 'o';
 }
 
@@ -35,7 +37,8 @@ function kind(L, x, y) {
 }
 
 function paint(ctx, L) {
-  var ui = ctx.ui, x, y;
+  var ui = ctx.ui, x, y, marks = {}, list = L.marks || [];
+  for (x = 0; x < list.length; x++) marks[list[x][0] + list[x][1] * L.cols] = list[x][2];
   ui.fillTiles('floor', 0, 0, 64, 48, -1);
   ui.fillTiles('fringe1', 0, 0, 64, 48, -1);
   ui.fillTiles('fringe2', 0, 0, 64, 48, -1);
@@ -45,7 +48,7 @@ function paint(ctx, L) {
       var ch = cell(L, x, y), si = setIndex(L, x, y), base = si * 32, k = kind(L, x, y), h = (x * 73 + y * 151) % 10, tile;
       if (k === 't') tile = -1;
       else if (k === 'x') tile = base + 6 + (h < 8 ? 0 : 1);
-      else if (ch === 'o') tile = base + 8 + (h % 2);
+      else if (ch === 'o' && marks[x + y * L.cols] === undefined) tile = base + 8 + (h % 2);
       else if (ch === ',') tile = base + 10 + (h % 2);
       else if (ch === '~') tile = base + 12;
       else if (Math.abs(x - L.key[0]) <= 4 && Math.abs(y - L.key[1]) <= 3) tile = base + 14;
@@ -62,6 +65,8 @@ function paint(ctx, L) {
         if (n > si) ui.setTile('fringe2', x, y, n * 32 + add);
         else if (s > si) ui.setTile('fringe2', x, y, s * 32 + add + 2);
       }
+      if (marks[x + y * L.cols] !== undefined) ui.setTile('objects', x, y, marks[x + y * L.cols]);
+      if (ch === 'G' || ch === 'g') { ui.setTile('objects', x, y, ch === 'G' ? 89 : 88); G.gates.push({ x: x, y: y, shuts: ch === 'G' }); }
       if (ch === 'K') ui.setTile('objects', x, y, 192);
       else if (ch === 'E') ui.setTile('objects', x, y, 193);
       else if (ch === '$') ui.setTile('objects', x, y, 195);
@@ -97,6 +102,76 @@ function say(ctx, text) {
   ctx.ui.setText('hud_msg', text);
 }
 
+function lamp(ctx) {
+  var k = G.light / 5;
+  G.dw = Math.round(1024 * k); G.dh = Math.round(768 * k);
+  ctx.ui.setSize('dark', G.dw, G.dh);
+}
+
+function status(ctx) {
+  var list = [], i;
+  for (i = 0; i < G.monsters.length; i++) list.push([G.monsters[i].x, G.monsters[i].y, G.monsters[i].hp]);
+  var H = G.hunter;
+  ctx.state.set('status', JSON.stringify({ x: G.x, y: G.y, turn: G.turn, hp: G.hp, key: G.key, over: G.over, time: Math.ceil(G.time), relics: G.relics, hunter: H && H.out ? [H.x, H.y, H.stun] : null, monsters: list }));
+}
+
+function reachAll() {
+  var L = G.level, total = L.cols * L.rows, d = [], i;
+  for (i = 0; i < total; i++) d[i] = -1;
+  var queue = [G.x + G.y * L.cols], at = 0;
+  d[queue[0]] = 0;
+  while (at < queue.length) {
+    var c = queue[at++], cx = c % L.cols, cy = (c - cx) / L.cols;
+    for (i = 0; i < 4; i++) {
+      var nx = cx + (i === 0 ? 1 : i === 1 ? -1 : 0), ny = cy + (i === 2 ? 1 : i === 3 ? -1 : 0);
+      if (nx < 0 || ny < 0 || nx >= L.cols || ny >= L.rows) continue;
+      var n = nx + ny * L.cols;
+      if (d[n] >= 0 || solid(L, nx, ny) || cell(L, nx, ny) === 'E') continue;
+      d[n] = d[c] + 1;
+      queue.push(n);
+    }
+  }
+  return d;
+}
+
+function hunterAct(ctx) {
+  var H = G.hunter, L = G.level;
+  if (!H || G.over) return;
+  if (!H.out) {
+    H.wait -= 1;
+    if (H.wait > 0 || (G.x === L.key[0] && G.y === L.key[1])) return;
+    H.out = true; H.x = L.key[0]; H.y = L.key[1];
+    H.px = H.x * TS - 16; H.py = H.y * TS - 38;
+    ctx.ui.setPosition('hunter', H.px, H.py);
+    ctx.ui.setVisible('hunter', true);
+    ctx.ui.bringToFront('hunter');
+    top(ctx);
+    ctx.ui.burst('smoke', H.x * TS + 16, H.y * TS + 8);
+    sound(ctx, 'heavy');
+    say(ctx, H.name + ' rose where the key lay. It is coming for you.');
+    return;
+  }
+  if (H.stun > 0) { H.stun -= 1; return; }
+  var far = Math.abs(G.x - H.x) + Math.abs(G.y - H.y);
+  if (far === 1) {
+    H.stun = 3;
+    hurt(ctx, 1, H.name + ' caught you.');
+    return;
+  }
+  H.energy += H.pace;
+  if (H.energy < 1) return;
+  H.energy -= 1;
+  var d = reachAll(), here = d[H.x + H.y * L.cols];
+  if (here === undefined || here < 0) return;
+  var near = [[H.x + 1, H.y], [H.x - 1, H.y], [H.x, H.y + 1], [H.x, H.y - 1]], best = null, least = here;
+  for (var i = 0; i < 4; i++) {
+    var v = d[near[i][0] + near[i][1] * L.cols];
+    if (v === undefined || v < 1 || v >= least) continue;
+    least = v; best = near[i];
+  }
+  if (best) { H.x = best[0]; H.y = best[1]; }
+}
+
 function top(ctx) {
   var ui = ctx.ui, i;
   ui.bringToFront('dark');
@@ -118,7 +193,7 @@ function build(ctx, L) {
     for (i = 0; i < G.monsters.length; i++) { clearMarks(ctx, G.monsters[i]); ui.despawn(G.monsters[i].root); }
     for (i = 0; i < G.shots.length; i++) ui.despawn(G.shots[i].id);
   }
-  G = { level: L, x: L.start[0], y: L.start[1], face: 'down', frame: 0, hp: L.hearts || 5, maxHp: Math.min(HEARTS, L.hearts || 5), turn: 0, key: false, relics: 0, time: L.time || 240, started: false, over: '', msg: 'Find the key in the dark and bring it back to the door.', hazards: [], pits: {}, safe: null, monsters: [], shots: [], hold: 0, flash: 0, dist: [], ticks: 0 };
+  G = { level: L, x: L.start[0], y: L.start[1], face: 'down', frame: 0, hp: L.hearts || 5, maxHp: Math.min(HEARTS, L.hearts || 5), turn: 0, key: false, relics: 0, time: L.time || 240, started: false, over: '', msg: 'Find the key in the dark and bring it back to the door.', hazards: [], pits: {}, gates: [], hunter: null, light: L.light || 4, safe: null, monsters: [], shots: [], hold: 0, flash: 0, dist: [], ticks: 0 };
   G.px = G.x * TS; G.py = G.y * TS - 20;
   paint(ctx, L);
   var list = L.monsters || [];
@@ -135,9 +210,9 @@ function build(ctx, L) {
     }
     G.monsters.push({ root: root, d: d, name: d.name || 'Monster', x: d.x, y: d.y, px: d.x * TS - 16, py: d.y * TS - 38, hp: d.hp || 2, awake: false, energy: 0, cd: { light: 0, medium: 1, heavy: 2 }, pending: null, marks: [], flash: 0 });
   }
-  var k = (L.light || 4) / 5;
-  G.dw = Math.round(1024 * k); G.dh = Math.round(768 * k);
-  ui.setSize('dark', G.dw, G.dh);
+  lamp(ctx);
+  ui.setVisible('hunter', false);
+  ctx.state.set('phase', 'find');
   ui.setText('hud_title', L.name + '  ·  ' + L.day);
   ui.bringToFront('hero');
   top(ctx);
@@ -180,6 +255,13 @@ function follow(ctx, snap) {
     if (Math.abs(mx - m.px) < 0.6) m.px = mx;
     if (Math.abs(my - m.py) < 0.6) m.py = my;
     ui.setPosition(m.root, Math.round(m.px), Math.round(m.py));
+  }
+  var H = G.hunter;
+  if (H && H.out) {
+    var hx = H.x * TS - 16, hy = H.y * TS - 38;
+    H.px = snap ? hx : H.px + (hx - H.px) * 0.5; H.py = snap ? hy : H.py + (hy - H.py) * 0.5;
+    ui.setPosition('hunter', Math.round(H.px), Math.round(H.py));
+    if (G.ticks % 12 === 0) ui.play('hunter', G.ticks % 24 === 0 ? 'a' : 'b');
   }
   for (i = 0; i < G.shots.length; i++) {
     var p = G.shots[i], sx = p.x * TS, sy = p.y * TS;
@@ -411,6 +493,7 @@ function endTurn(ctx) {
   distances();
   shotsMove(ctx);
   monstersAct(ctx);
+  hunterAct(ctx);
   hazards(ctx);
   for (var i = 0; i < G.hazards.length; i++) {
     var h = G.hazards[i];
@@ -421,6 +504,7 @@ function endTurn(ctx) {
     } else hurt(ctx, 1, h.type === 'spike' ? 'Spikes.' : 'The floor bit back.');
   }
   hud(ctx);
+  status(ctx);
 }
 
 function step(ctx, name) {
@@ -435,6 +519,15 @@ function step(ctx, name) {
   var nx = G.x + d[0], ny = G.y + d[1];
   var m = monsterAt(nx, ny);
   if (m) { strike(ctx, m); endTurn(ctx); return; }
+  var H = G.hunter;
+  if (H && H.out && H.x === nx && H.y === ny) {
+    H.stun = 3;
+    ctx.ui.burst('hit', nx * TS + 16, ny * TS + 4);
+    sound(ctx, 'slash');
+    say(ctx, 'You drove ' + H.name + ' back for a moment. It cannot be killed.');
+    endTurn(ctx);
+    return;
+  }
   var ch = cell(L, nx, ny);
   if (solid(L, nx, ny)) { if (G.pits[nx + ny * L.cols]) say(ctx, 'The floor is gone here.'); return; }
   if (ch === 'E') {
@@ -444,6 +537,7 @@ function step(ctx, name) {
     var score = Math.ceil(G.time) * 10 + G.relics * 150 + G.hp * 50;
     sound(ctx, 'win');
     say(ctx, 'You escaped with ' + clock(G.time) + ' left and ' + G.relics + ' relics. Score ' + score + '. Press a key to play again.');
+    status(ctx);
     ctx.state.set('result', JSON.stringify({ day: L.day, won: true, score: score, time: Math.ceil(G.time), relics: G.relics, hp: G.hp, turns: G.turn }));
     return;
   }
@@ -465,13 +559,21 @@ function step(ctx, name) {
     ctx.ui.setTile('objects', L.exit[0], L.exit[1], 194);
     ctx.ui.burst('pick', nx * TS + 16, ny * TS + 16);
     sound(ctx, 'key');
-    say(ctx, 'You have the key. Now get back to the door.');
+    for (var g = 0; g < G.gates.length; g++) ctx.ui.setTile('objects', G.gates[g].x, G.gates[g].y, G.gates[g].shuts ? 88 : 89);
+    var hd = L.hunter || { name: 'The Warden', pace: 0.66, delay: 6 };
+    G.hunter = { name: hd.name, pace: hd.pace, wait: hd.delay, out: false, stun: 0, energy: 0, x: 0, y: 0, px: 0, py: 0 };
+    ctx.state.set('phase', 'escape');
+    say(ctx, 'You have the key. Gates grind somewhere in the dark. Get back to the door.');
   } else if (tile === 195) {
     G.relics += 1;
     ctx.ui.setTile('objects', nx, ny, -1);
     ctx.ui.burst('pick', nx * TS + 16, ny * TS + 16);
     sound(ctx, 'pick');
-    say(ctx, 'A relic.');
+    var gift = L.relic || { time: 15, light: 0.25 };
+    G.time += gift.time;
+    G.light += gift.light;
+    lamp(ctx);
+    say(ctx, 'A relic. ' + gift.time + ' more seconds, and your light grows.');
   }
   for (var i = 0; i < G.shots.length; i++) {
     var p = G.shots[i];
@@ -502,7 +604,7 @@ function onTick(ctx) {
   if (!G.over) G.overAt = 0;
   if (G.started && !G.over) {
     var now = Date.now();
-    G.time -= G.last ? Math.min(0.25, (now - G.last) / 1000) : 0;
+    G.time -= G.last && !ctx.state.get('notime') ? Math.min(0.25, (now - G.last) / 1000) : 0;
     G.last = now;
     if (G.time <= 0) { G.time = 0; G.over = 'time'; sound(ctx, 'lose'); say(ctx, 'Time ran out and the door sealed. Press a key to try again.'); hud(ctx); }
     else if (G.ticks % 6 === 0) ctx.ui.setText('hud_time', clock(G.time));

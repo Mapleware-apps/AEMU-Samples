@@ -64,7 +64,8 @@
   function schedule() {
     var song = level && level.music;
     if (!audio || !song || !song.lead) return;
-    var each = 60 / (song.bpm || 110) / 4, total = song.lead.length;
+    var app = window.Wysicraft && window.Wysicraft.app, fast = app && app.getVariable('phase') === 'escape' ? 1.25 : 1;
+    var each = 60 / ((song.bpm || 110) * fast) / 4, total = song.lead.length;
     while (nextAt < audio.currentTime + 0.25) {
       var i = stepAt % total, wave = song.wave || {};
       if (song.lead[i]) tone(song.lead[i], wave.lead || 'square', nextAt, each * 1.9, 0.09);
