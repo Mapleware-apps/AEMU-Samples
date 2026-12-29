@@ -1,0 +1,1 @@
+radar-runner dotnet-hello v1: 6 x 7 = 42

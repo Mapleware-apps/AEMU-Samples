@@ -1,0 +1,31 @@
+{
+  "synthetic": true,
+  "schema": 1,
+  "observedAt": "2030-01-01T06:00:00Z",
+  "label": "ubuntu-latest",
+  "os": "linux",
+  "arch": "x64",
+  "collector": "path-v1",
+  "image": "example-A",
+  "run": "1",
+  "attempt": "1",
+  "tools": {
+    "node": {
+      "status": "found",
+      "version": "22.0.0"
+    },
+    "git": {
+      "status": "found",
+      "version": "2.40.0"
+    },
+    "dotnet": {
+      "status": "found",
+      "version": "10.0.100"
+    }
+  },
+  "test": {
+    "fixture": "hello-dotnet-v1",
+    "recipe": "default-v1",
+    "result": "pass"
+  }
+}

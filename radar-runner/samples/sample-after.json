@@ -1,0 +1,29 @@
+{
+  "synthetic": true,
+  "schema": 1,
+  "observedAt": "2030-01-02T06:00:00Z",
+  "label": "ubuntu-latest",
+  "os": "linux",
+  "arch": "x64",
+  "collector": "path-v1",
+  "image": "example-B",
+  "run": "2",
+  "attempt": "1",
+  "tools": {
+    "node": {
+      "status": "found",
+      "version": "24.0.0"
+    },
+    "git": {
+      "status": "unknown"
+    },
+    "dotnet": {
+      "status": "not_on_path"
+    }
+  },
+  "test": {
+    "fixture": "hello-dotnet-v1",
+    "recipe": "default-v1",
+    "result": "compile_failed"
+  }
+}

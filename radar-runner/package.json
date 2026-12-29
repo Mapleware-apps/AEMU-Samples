@@ -1,0 +1,18 @@
+{
+  "name": "radar-runner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tests small real projects on GitHub-hosted machines and shows what changed between two machine images.",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning apps/web/server.mjs",
+    "config": "node --disable-warning=ExperimentalWarning apps/web/server.mjs --show-config",
+    "migrate": "node ops/migrate.mjs",
+    "example": "node ops/import-synthetic.mjs",
+    "remove-example": "node ops/remove-synthetic.mjs",
+    "probe": "node packages/probe/probe.mjs run --fixtures",
+    "smoke": "node ops/smoke.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Runner: can yesterday's working project still build today?</title>
+<meta name="description" content="Radar Runner tests a small set of real projects on GitHub-hosted machines and shows what changed between two machine images.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the comparison</a>
+<header>
+  <div class="wrap">
+    <p class="brand">Radar Runner</p>
+    <p class="tagline">Can yesterday's working project still build today?</p>
+  </div>
+</header>
+<div id="synthetic" class="banner" role="status" hidden>
+  <div class="wrap"><strong>Example data.</strong> What you see here is made up to show how the site works. It did not come from GitHub's machines.</div>
+</div>
+<main id="main" class="wrap">
+  <section aria-labelledby="compare-title">
+    <h1 id="compare-title">What changed since my last green build?</h1>
+    <p class="lead">Pick the machine image your build last passed on and the one it failed on. Radar Runner shows what was measured on each and whether a small, unchanged test project still built.</p>
+    <form id="pick" class="pick">
+      <div class="field">
+        <label for="from">My last green build ran on</label>
+        <select id="from" name="from" disabled><option value="">Loading</option></select>
+      </div>
+      <div class="field">
+        <label for="to">My failed build ran on</label>
+        <select id="to" name="to" disabled><option value="">Loading</option></select>
+      </div>
+      <button type="submit" id="go" disabled>Compare</button>
+    </form>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div id="result" hidden>
+      <h2 id="verdict-title">Did the test project still build?</h2>
+      <div class="scroll"><table id="tests" aria-labelledby="verdict-title">
+        <thead><tr><th scope="col">Test project</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">What that means</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <h2 id="tools-title">What changed on the machine</h2>
+      <div class="scroll"><table id="tools" aria-labelledby="tools-title">
+        <thead><tr><th scope="col">Tool</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">What that means</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p id="sdks"></p>
+      <h2>Read this before acting on it</h2>
+      <ul id="warnings"></ul>
+      <h2>Evidence</h2>
+      <ul id="evidence"></ul>
+    </div>
+  </section>
+  <section aria-labelledby="latest-title">
+    <h2 id="latest-title">Latest report</h2>
+    <p id="latest-note" class="muted"></p>
+    <div id="latest" class="cards"></div>
+  </section>
+  <section aria-labelledby="how-title">
+    <h2 id="how-title">How to read this</h2>
+    <ul>
+      <li><strong>Found by default</strong> means the tool answered when called by name in a fresh job. A tool that is not found by default may still be installed elsewhere on the machine.</li>
+      <li><strong>The test project</strong> is a tiny program this site owns. It is built the same way every time, with no downloads allowed, and must print an exact line.</li>
+      <li><strong>Each sample is one job on one machine.</strong> It does not show how far a new image has rolled out, and it cannot prove what broke your own project.</li>
+    </ul>
+    <p class="muted">The same data is available as JSON: <a href="/api/v1/latest">/api/v1/latest</a>, <a href="/api/v1/samples">/api/v1/samples</a>.</p>
+  </section>
+</main>
+<footer><div class="wrap">Radar Runner reads public information from GitHub-hosted machines. It is not run by GitHub.</div></footer>
+<script src="/app.js" defer></script>
+</body>
+</html>

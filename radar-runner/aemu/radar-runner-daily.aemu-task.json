@@ -1,0 +1,52 @@
+{
+  "aemu": "task",
+  "version": 1,
+  "exported": "2026-12-29T09:00:00Z",
+  "task": {
+    "name": "Radar Runner daily",
+    "repo": "Mapleware-apps/AEMU-Samples",
+    "branch": "main",
+    "when": "2027-01-01T07:00",
+    "timed": true,
+    "repeat": { "on": true, "kind": "daily", "days": [] },
+    "events": [
+      {
+        "type": "hookout",
+        "title": "Start today's sample",
+        "url": "https://radar.example.com/internal/stage/start",
+        "format": "json",
+        "message": "Start the daily Radar Runner sample.",
+        "headerName": "X-Radar-Key",
+        "fill": ["headerValue"],
+        "onFail": "stop"
+      },
+      {
+        "type": "hook",
+        "title": "Wait until the sample is collected",
+        "listen": "name",
+        "name": "radar-sampled",
+        "accept": "cycle, result, summary",
+        "timeoutMin": 60,
+        "early": true,
+        "onFail": "stop"
+      },
+      {
+        "type": "hookout",
+        "title": "Publish the report",
+        "url": "https://radar.example.com/internal/stage/publish",
+        "format": "json",
+        "message": "Publish the staged Radar Runner report.",
+        "headerName": "X-Radar-Key",
+        "fill": ["headerValue"],
+        "onFail": "stop"
+      },
+      {
+        "type": "notify",
+        "title": "Say what was published",
+        "destName": "Radar Runner",
+        "text": "Radar Runner {{cycle}}: {{summary}}",
+        "onFail": "continue"
+      }
+    ]
+  }
+}

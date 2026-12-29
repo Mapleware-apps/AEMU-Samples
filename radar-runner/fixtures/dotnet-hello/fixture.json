@@ -1,0 +1,6 @@
+{
+  "id": "dotnet-hello",
+  "recipe": "default-v1",
+  "target": "net10.0",
+  "files": ["Program.cs", "hello.csproj", "nuget.config", "expected.txt"]
+}

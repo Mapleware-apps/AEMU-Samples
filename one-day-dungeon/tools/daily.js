@@ -1,0 +1,127 @@
+
+(function () {
+  var source = 'level.json';
+  var last = '';
+  var level = null;
+  var audio = null, master = null, timer = null, nextAt = 0, stepAt = 0, muted = false;
+
+  function give(text) {
+    var app = window.Wysicraft && window.Wysicraft.app;
+    if (!app) return setTimeout(function () { give(text); }, 100);
+    app.setVariable('level', text);
+  }
+
+  function load() {
+    fetch(source + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (found) { if (!found.ok) throw new Error('status ' + found.status); return found.text(); })
+      .then(function (text) {
+        var parsed = JSON.parse(text);
+        if (text === last) return;
+        last = text;
+        level = parsed;
+        give(text);
+        if (audio) restart();
+      })
+      .catch(function (error) { console.log('One Day Dungeon: the level could not be loaded, so the built-in one stays.', error); });
+  }
+
+  function hertz(note) { return 440 * Math.pow(2, (note - 69) / 12); }
+
+  function tone(note, wave, when, length, volume) {
+    var osc = audio.createOscillator(), gain = audio.createGain();
+    osc.type = wave;
+    osc.frequency.setValueAtTime(hertz(note), when);
+    gain.gain.setValueAtTime(0.0001, when);
+    gain.gain.exponentialRampToValueAtTime(volume, when + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + length);
+    osc.connect(gain); gain.connect(master);
+    osc.start(when); osc.stop(when + length + 0.02);
+  }
+
+  function noise(when, length, volume, high) {
+    var frames = Math.floor(audio.sampleRate * length), buffer = audio.createBuffer(1, frames, audio.sampleRate), data = buffer.getChannelData(0);
+    for (var i = 0; i < frames; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / frames);
+    var from = audio.createBufferSource(), gain = audio.createGain(), filter = audio.createBiquadFilter();
+    from.buffer = buffer;
+    filter.type = high ? 'highpass' : 'bandpass';
+    filter.frequency.value = high ? 6000 : 1800;
+    gain.gain.value = volume;
+    from.connect(filter); filter.connect(gain); gain.connect(master);
+    from.start(when);
+  }
+
+  function kick(when) {
+    var osc = audio.createOscillator(), gain = audio.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(150, when);
+    osc.frequency.exponentialRampToValueAtTime(45, when + 0.12);
+    gain.gain.setValueAtTime(0.5, when);
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + 0.16);
+    osc.connect(gain); gain.connect(master);
+    osc.start(when); osc.stop(when + 0.18);
+  }
+
+  function schedule() {
+    var song = level && level.music;
+    if (!audio || !song || !song.lead) return;
+    var each = 60 / (song.bpm || 110) / 4, total = song.lead.length;
+    while (nextAt < audio.currentTime + 0.25) {
+      var i = stepAt % total, wave = song.wave || {};
+      if (song.lead[i]) tone(song.lead[i], wave.lead || 'square', nextAt, each * 1.9, 0.09);
+      if (song.arp && song.arp[i]) tone(song.arp[i], wave.arp || 'square', nextAt, each * 0.9, 0.035);
+      if (song.bass && song.bass[i]) tone(song.bass[i], wave.bass || 'triangle', nextAt, each * 3.4, 0.16);
+      var hit = song.drums ? song.drums.charAt(i) : '.';
+      if (hit === 'k') kick(nextAt);
+      else if (hit === 's') noise(nextAt, 0.12, 0.16, false);
+      else if (hit === 'h') noise(nextAt, 0.04, 0.05, true);
+      nextAt += each;
+      stepAt += 1;
+    }
+  }
+
+  function restart() {
+    stepAt = 0;
+    nextAt = audio.currentTime + 0.1;
+  }
+
+  function begin() {
+    if (audio) { if (audio.state === 'suspended') audio.resume(); return; }
+    var Maker = window.AudioContext || window.webkitAudioContext;
+    if (!Maker) return;
+    audio = new Maker();
+    master = audio.createGain();
+    master.gain.value = muted ? 0 : 0.6;
+    master.connect(audio.destination);
+    restart();
+    timer = setInterval(schedule, 60);
+  }
+
+  function mute(off) {
+    muted = off === undefined ? !muted : !!off;
+    if (master) master.gain.value = muted ? 0 : 0.6;
+    try { localStorage.setItem('one-day-dungeon:muted', muted ? '1' : ''); } catch (error) { }
+    return muted;
+  }
+
+  function results() {
+    var app = window.Wysicraft && window.Wysicraft.app;
+    if (!app) return;
+    var text = app.getVariable('result');
+    if (!text) return;
+    try {
+      var got = JSON.parse(text), name = 'one-day-dungeon:best:' + got.day, best = JSON.parse(localStorage.getItem(name) || 'null');
+      if (!best || got.score > best.score) localStorage.setItem(name, text);
+    } catch (error) { }
+  }
+
+  try { muted = localStorage.getItem('one-day-dungeon:muted') === '1'; } catch (error) { }
+  window.addEventListener('keydown', function (event) {
+    begin();
+    if (event.key === 'm' || event.key === 'M') mute();
+  }, true);
+  window.addEventListener('pointerdown', begin, true);
+  load();
+  setInterval(load, 60000);
+  setInterval(results, 2000);
+  window.oneDayDungeon = { reload: load, mute: mute, level: function () { return level; } };
+})();

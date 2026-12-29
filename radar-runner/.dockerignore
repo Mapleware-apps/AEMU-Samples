@@ -1,0 +1,7 @@
+data
+tests
+samples
+aemu
+*.md
+.env
+.env.*
