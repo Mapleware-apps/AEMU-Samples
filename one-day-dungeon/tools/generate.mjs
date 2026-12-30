@@ -405,7 +405,7 @@ export function generate(day, attempt = 0) {
   return {
     v: 3, day, attempt, name: t.pick(PLACE_A) + ' ' + t.pick(PLACE_B), biomes: used.map(set => SET_NAMES[set]),
     cols: COLS, rows: ROWS, tiles: grid.map(row => row.join('')), sets: sets.map(row => row.join('')),
-    start: startAt, key: keyAt, exit: exitAt, rooms: rooms.length, path: out, back, gates: { shut, opened }, marks, relic: { time: 15, light: 0.25 },
+    start: startAt, key: keyAt, exit: exitAt, rooms: rooms.length, path: out, back, gates: { shut, opened }, marks, relic: { time: 15, light: 0.5 },
     hunter: { name: t.pick(NAME_A) + ' ' + t.pick(['Warden', 'Keeper', 'Shade', 'Jailer']), pace: t.between([0.6, 0.72]), delay: t.int(5, 8) }, light: t.between([3.4, 4.4]), time: seconds, hearts: 5,
     relics: relics.length, traps: placed, falling: fallen, monsters, music: music(random, t, used)
   };

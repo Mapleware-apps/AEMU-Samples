@@ -9,6 +9,7 @@
     var app = window.Wysicraft && window.Wysicraft.app;
     if (!app) return setTimeout(function () { give(text); }, 100);
     app.setVariable('level', text);
+    try { app.setVariable('best', localStorage.getItem('one-day-dungeon:best:' + JSON.parse(text).day) || ''); } catch (error) { }
   }
 
   function load() {
