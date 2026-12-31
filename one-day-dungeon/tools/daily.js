@@ -2,7 +2,7 @@
 (function () {
   var source = 'level.json';
   var last = '';
-  var level = null;
+  var level = null, days = {}, playing = '';
   var audio = null, master = null, timer = null, nextAt = 0, stepAt = 0, muted = false;
 
   function give(text) {
@@ -20,8 +20,8 @@
         if (text === last) return;
         last = text;
         level = parsed;
+        days[parsed.day] = parsed;
         give(text);
-        if (audio) restart();
       })
       .catch(function (error) { console.log('One Day Dungeon: the level could not be loaded, so the built-in one stays.', error); });
   }
@@ -63,9 +63,11 @@
   }
 
   function schedule() {
-    var song = level && level.music;
+    var app = window.Wysicraft && window.Wysicraft.app, day = app ? app.getVariable('day') : '';
+    var now = days[day] || level, song = now && now.music;
     if (!audio || !song || !song.lead) return;
-    var app = window.Wysicraft && window.Wysicraft.app, fast = app && app.getVariable('phase') === 'escape' ? 1.25 : 1;
+    if (now.day !== playing) { playing = now.day; restart(); }
+    var fast = app && app.getVariable('phase') === 'escape' ? 1.25 : 1;
     var each = 60 / ((song.bpm || 110) * fast) / 4, total = song.lead.length;
     while (nextAt < audio.currentTime + 0.25) {
       var i = stepAt % total, wave = song.wave || {};

@@ -279,6 +279,7 @@ function build(ctx, L, again) {
   lamp(ctx);
   ui.setVisible('hunter', false);
   ctx.state.set('phase', 'find');
+  ctx.state.set('day', L.day);
   ui.setText('hud_title', L.name + '  ·  ' + L.day);
   ui.bringToFront('hero');
   top(ctx);
@@ -660,7 +661,10 @@ function onInput(ctx) {
   if (G.mode !== 'play') {
     if (G.ticks - G.modeAt < 12) return;
     if (G.mode === 'title') { hide(ctx); G.hold = 8; status(ctx); }
-    else build(ctx, G.level, true);
+    else {
+      var next = ctx.state.get('level');
+      if (next && next !== lastRaw) load(ctx, next); else build(ctx, G.level, true);
+    }
     return;
   }
   if (G.over) return;
@@ -670,7 +674,8 @@ function onInput(ctx) {
 
 function onTick(ctx) {
   var raw = ctx.state.get('level');
-  if (raw && raw !== lastRaw) load(ctx, raw);
+  var fresh = raw && raw !== lastRaw;
+  if (fresh && (!G || G.mode === 'title' || (G.mode === 'play' && !G.started && !G.over))) { load(ctx, raw); fresh = false; }
   if (!G) return;
   var go = ctx.state.get('goto');
   if (go) {
@@ -692,6 +697,7 @@ function onTick(ctx) {
   if (G.flash > 0) { G.flash -= 1; if (G.flash === 0) ctx.ui.clearTint('hero'); }
   if (G.mode !== 'play') {
     ctx.ui.setOpacity('ov_go', G.ticks % 30 < 20 ? 1 : 0.35);
+    if (G.mode === 'end' && fresh && G.ticks % 15 === 0) ctx.ui.setText('ov_go', 'A new dungeon has arrived. Press a move key to enter it');
     if (G.mode === 'title' && G.ticks % 15 === 0) ctx.ui.setText('ov_best', bestLine(ctx));
   } else if (G.over && G.ticks - G.overAt > 24) { endScreen(ctx); status(ctx); }
   if (!G.over && G.mode === 'play') {
